@@ -1,0 +1,70 @@
+# Smart Glasses OCR Module -- Dependencies
+# Install with: pip install -r requirements.txt
+
+# --- Core image processing ---
+opencv-python
+numpy
+
+# --- Tesseract OCR (fallback engine) ---
+# NOTE: this is only the Python wrapper. You must ALSO separately install
+# the Tesseract program itself:
+#   Windows: https://github.com/UB-Mannheim/tesseract/wiki
+#   Mac:     brew install tesseract
+#   Linux:   sudo apt install tesseract-ocr
+pytesseract
+
+# --- PaddleOCR (primary engine) ---
+# First run will download model weight files from the internet
+# (a few hundred MB) -- make sure you have an internet connection the
+# first time you run the OCR module.
+paddleocr
+paddlepaddle
+
+# --- TrOCR (handwriting-specific engine) ---
+# Separate from PaddleOCR/Tesseract -- neither is trained on handwriting.
+# This downloads a transformer model (~1.3GB) on first run, and requires
+# PyTorch (also a large install, several hundred MB to 2+ GB depending on
+# your OS/CPU). Make sure you have a stable internet connection and
+# several GB of free disk space before installing this.
+transformers
+torch
+Pillow
+
+# --- fastText language identification (optional upgrade over the
+# built-in Unicode-script detection -- better at distinguishing genuine
+# English from OCR garbage). Requires a separate model file download,
+# NOT included in pip install -- see language_id_fasttext.py for the
+# download link and where to place it. ---
+fasttext-wheel
+
+# --- NLLB-200 translation (optional upgrade over Google Translate --
+# higher quality, fully offline, but large ~2.4GB model download and
+# slower per-call). Uses transformers/torch, already required above
+# for TrOCR. ---
+# (no extra pip package needed -- uses transformers, already listed)
+
+# --- Text-to-Speech (offline, uses Windows SAPI5 built-in engine) ---
+pyttsx3
+
+# --- Translation (non-English recognized text -> English) ---
+deep-translator
+
+# --- Whisper + PyAudio (voice command capture, speech-to-text ONLY) ---
+# PyAudio can be tricky to install on Windows via plain pip. If
+# `pip install pyaudio` fails, try:
+#   pip install pipwin
+#   pipwin install pyaudio
+openai-whisper
+pyaudio
+
+# --- Known compatibility note ---
+# conflict with the plain `opencv-python` package already listed above
+# (both provide the `cv2` module; having both installed can cause
+# import errors on some systems, especially Windows).
+#
+# If you hit an error mentioning cv2 or DLL load failures after
+# installing everything, run:
+#   pip uninstall opencv-python opencv-contrib-python opencv-python-headless
+#   pip install opencv-contrib-python==4.10.0.84
+# (opencv-contrib-python is a superset of opencv-python, so this keeps
+# everything -- including our own preprocessing code -- working.)

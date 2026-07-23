@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Downloaded model files (large, re-downloadable, shouldn't be in git)
+models/lid.176.bin
+*.bin
+*.safetensors
+
+# Virtual environments
+venv/
+env/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+
+# Test output files
+output.txt
+result*.txt
+*.log
